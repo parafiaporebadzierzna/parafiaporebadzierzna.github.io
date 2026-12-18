@@ -1,14 +1,19 @@
 {
   "nabozenstwa": [
-    { "nazwa": "Niedziele i święta", "godziny": "[Przykład] 7:30, 9:00, 11:00, 18:00" },
-    { "nazwa": "Dni powszednie", "godziny": "[Przykład] 7:00, 18:00" },
-    { "nazwa": "Spowiedź", "godziny": "[Przykład] pół godziny przed Mszą Świętą" }
+    {
+      "nazwa": "Niedziele i święta",
+      "godziny": "8:30, 11:00, 15:00"
+    },
+    {
+      "nazwa": "Dni powszednie",
+      "godziny": "7:00 lub 18:00 (zimą 17:00)"
+    }
   ],
   "kontakt": {
-    "adres": "Parafia pw. św. Marcina\n[ulica i numer]\nPoręba Dzierżna",
-    "telefon": "[numer telefonu]",
+    "adres": "Parafia pw. św. Marcina\nPoręba Dzierżna 1\n32-340 Wolbrom",
+    "telefon": "32 646 18 99",
     "email": "[adres e-mail]",
-    "kancelaria": "[Przykład] poniedziałek i piątek, 16:00–17:30"
+    "kancelaria": "Kancelaria czynna od wtorku do soboty 1 godzinę przed Mszą Św."
   },
   "konto": {
     "odbiorca": "Parafia pw. św. Marcina w Porębie Dzierżnej",
