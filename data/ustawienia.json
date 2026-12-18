@@ -1,0 +1,17 @@
+{
+  "nabozenstwa": [
+    { "nazwa": "Niedziele i święta", "godziny": "[Przykład] 7:30, 9:00, 11:00, 18:00" },
+    { "nazwa": "Dni powszednie", "godziny": "[Przykład] 7:00, 18:00" },
+    { "nazwa": "Spowiedź", "godziny": "[Przykład] pół godziny przed Mszą Świętą" }
+  ],
+  "kontakt": {
+    "adres": "Parafia pw. św. Marcina\n[ulica i numer]\nPoręba Dzierżna",
+    "telefon": "[numer telefonu]",
+    "email": "[adres e-mail]",
+    "kancelaria": "[Przykład] poniedziałek i piątek, 16:00–17:30"
+  },
+  "konto": {
+    "odbiorca": "Parafia pw. św. Marcina w Porębie Dzierżnej",
+    "numer": "PL 00 0000 0000 0000 0000 0000 0000"
+  }
+}

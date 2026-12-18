@@ -1,0 +1,104 @@
+'use strict';
+let D = {};
+const page = document.body.dataset.page;
+const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const add = (p, ...kids) => { kids.forEach(k => k && p.append(k)); return p; };
+const link = (href, txt, cls) => { const a = mk('a', cls, txt); a.href = href; return a; };
+const fdate = s => s ? new Date(s).toLocaleDateString('pl-PL', { dateStyle: 'long' }) : '';
+const foto = f => { f = String(f || ''); if (/^https?:\/\//i.test(f)) return f; f = f.replace(/^\/+/, ''); return f.includes('/') ? f : 'media/' + f; };
+const newest = list => [...(list || [])].sort((a, b) => String(b.data).localeCompare(String(a.data)));
+const soon = () => mk('p', 'muted', 'Wkrótce.');
+
+// Szkielet strony: nagłówek, treść, stopka
+const NAV = [['index.html', 'start', 'Start'], ['intencje.html', 'intencje', 'Intencje mszalne'], ['ogloszenia.html', 'ogloszenia', 'Ogłoszenia'], ['o-parafii.html', 'o-parafii', 'O parafii'], ['index.html#kontakt', '', 'Kontakt']];
+const header = mk('header'), bar = mk('div', 'wrap bar'), nav = mk('nav'), main = mk('main'), footer = mk('footer');
+NAV.forEach(([h, k, t]) => nav.append(link(h, t, k === page ? 'on' : '')));
+add(bar, link('index.html', '✠ Parafia św. Marcina', 'brand'), nav); header.append(bar);
+footer.textContent = 'Parafia pw. św. Marcina, Poręba Dzierżna, Diecezja Sosnowiecka';
+document.body.append(header, main, footer);
+
+function section(title, cls, id) {
+  const s = mk('section', cls), w = mk('div', 'wrap'); if (id) s.id = id;
+  if (title) w.append(mk('h2', '', title));
+  s.append(w); main.append(s); return w;
+}
+function head(title, sub) { const s = mk('section', 'pagehead'); add(s, mk('h1', '', title), sub && mk('p', '', sub)); main.append(s); }
+function rows(pairs) {
+  const box = mk('div', 'card rows');
+  pairs.forEach(([l, v, cls]) => v && add(box, add(mk('div', 'row ' + (cls || '')), mk('b', '', l), mk('span', '', v))));
+  return box.children.length ? box : soon();
+}
+function gallery(list) {
+  if (!list || !list.length) return null;
+  const g = mk('div', 'gallery');
+  list.forEach(p => {
+    const f = mk('figure'), i = mk('img'); i.src = foto(p.plik); i.alt = p.podpis || ''; i.loading = 'lazy';
+    add(f, i, p.podpis && mk('figcaption', '', p.podpis)); g.append(f);
+  });
+  return g;
+}
+async function copy(txt, btn) {
+  try { await navigator.clipboard.writeText(txt); }
+  catch (e) { const t = mk('textarea'); t.value = txt; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  btn.textContent = 'Skopiowano ✓'; setTimeout(() => btn.textContent = 'Kopiuj numer', 2000);
+}
+
+const PAGES = {
+  start() {
+    const hero = mk('section', 'hero'), w = mk('div', 'wrap');
+    add(w, mk('h1', '', 'Parafia pod wezwaniem św. Marcina w Porębie Dzierżnej'), mk('p', '', 'Diecezja Sosnowiecka'),
+      add(mk('div', 'btns'), link('intencje.html', 'Intencje mszalne', 'btn'), link('ogloszenia.html', 'Ogłoszenia', 'btn ghost')));
+    hero.append(w); main.append(hero);
+
+    section('Porządek nabożeństw', '', 'nabozenstwa').append(rows((D.nabozenstwa || []).map(n => [n.nazwa, n.godziny])));
+
+    const c = section('Dane adresowe i kontakt', 'alt', 'kontakt'), k = D.kontakt || {}, kn = D.konto || {};
+    c.append(rows([['Adres', k.adres], ['Telefon', k.telefon], ['E-mail', k.email], ['Kancelaria', k.kancelaria]]));
+    if (kn.numer) {
+      const b = mk('button', 'btn', 'Kopiuj numer'); b.type = 'button';
+      b.onclick = () => copy(kn.numer.replace(/\s/g, ''), b);
+      c.append(add(mk('div', 'card acc'), mk('h3', '', 'Numer konta do wpłat i darowizn'), kn.odbiorca && mk('p', '', kn.odbiorca), mk('code', '', kn.numer), b));
+    }
+    const m = mk('iframe', 'map'); m.title = 'Mapa'; m.loading = 'lazy';
+    m.src = 'https://www.google.com/maps?q=Parafia+%C5%9Bw.+Marcina+Por%C4%99ba+Dzier%C5%BCna&output=embed'; c.append(m);
+  },
+
+  intencje() {
+    const I = D.intencje || {};
+    head('Intencje mszalne', I.tydzien && 'Tydzień: ' + I.tydzien);
+    section().append(rows((I.dni || []).map(d => [d.dzien, d.tresc, 'day'])));
+  },
+
+  ogloszenia() {
+    head('Ogłoszenia parafialne', 'Najnowsze na górze, starsze zostają w archiwum');
+    const c = section(), list = newest(D.ogloszenia);
+    list.forEach((o, i) => {
+      const d = mk('details', 'card'), s = mk('summary'); d.open = i === 0;
+      add(s, mk('b', '', o.tytul), mk('small', '', fdate(o.data)));
+      add(d, s, mk('p', '', o.tresc), o.pdf && link(foto(o.pdf), 'Pobierz PDF', 'btn')); c.append(d);
+    });
+    if (!list.length) c.append(soon());
+  },
+
+  'o-parafii'() {
+    const O = D.o_parafii || {};
+    head('O parafii');
+    section('Historia parafii').append(add(mk('div', 'card'), mk('p', '', O.wstep || 'Wkrótce.')));
+    const c = section('Wydarzenia i wspomnienia', 'alt'), list = newest(O.wpisy);
+    list.forEach(w => c.append(add(mk('article', 'card post'), mk('h3', '', w.tytul), mk('time', '', fdate(w.data)), mk('p', '', w.tresc), gallery(w.zdjecia))));
+    if (!list.length) c.append(soon());
+  }
+};
+// Dane są w plikach data/*.json (edytowanych w panelu Pages CMS)
+const load = n => fetch('data/' + n + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()).catch(() => null);
+const DNI = [['poniedzialek', 'Poniedziałek'], ['wtorek', 'Wtorek'], ['sroda', 'Środa'], ['czwartek', 'Czwartek'], ['piatek', 'Piątek'], ['sobota', 'Sobota'], ['niedziela', 'Niedziela']];
+Promise.all(['ustawienia', 'intencje', 'ogloszenia', 'o_parafii'].map(load)).then(([U, I, A, O]) => {
+  if (!U && !I && !A && !O) main.before(mk('p', 'notice', 'Nie udało się wczytać danych. Jeśli otwierasz stronę dwuklikiem na pliku, uruchom lokalny serwer (patrz instrukcja).'));
+  U = U || {}; I = I || {}; A = A || {}; O = O || {};
+  D = {
+    nabozenstwa: U.nabozenstwa, kontakt: U.kontakt, konto: U.konto,
+    intencje: { tydzien: I.tydzien, dni: DNI.map(([k, n]) => ({ dzien: n, tresc: I[k] })).filter(d => d.tresc) },
+    ogloszenia: A.wpisy, o_parafii: { wstep: O.wstep, wpisy: O.wpisy }
+  };
+  (PAGES[page] || PAGES.start)();
+});
