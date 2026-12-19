@@ -9,13 +9,17 @@
           "plik": "media/Poreba Dzierzna kosciol wnetrze.jpg",
           "podpis": "test"
         }
-      ],
-      "pdf": "media/Regulamin konkursu na opowiadanie 2026 Smocze Stado.pdf"
+      ]
     },
     {
       "tytul": "[Przykład] Ogłoszenia na niedzielę 1 listopada",
       "data": "2026-11-01",
-      "tresc": "1. [ogłoszenie]"
+      "tresc": "1. [ogłoszenie]",
+      "zdjecia": [
+        {
+          "plik": "media/Poreba_dzierzna_sw_Marcin2.jpg"
+        }
+      ]
     }
   ]
 }
