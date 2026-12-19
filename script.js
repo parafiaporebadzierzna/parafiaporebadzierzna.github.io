@@ -17,6 +17,40 @@ add(bar, link('index.html', '✠ Parafia św. Marcina', 'brand'), nav); header.a
 footer.textContent = 'Parafia pw. św. Marcina, Poręba Dzierżna, Diecezja Sosnowiecka';
 document.body.append(header, main, footer);
 
+// Podgląd zdjęć na pełnym ekranie (lightbox)
+const lb = mk('div', 'lightbox');
+lb.setAttribute('role', 'dialog');
+lb.setAttribute('aria-modal', 'true');
+lb.setAttribute('aria-label', 'Podgląd zdjęcia');
+const lbClose = mk('button', 'lightbox-close', '×');
+lbClose.type = 'button';
+lbClose.setAttribute('aria-label', 'Zamknij podgląd');
+const lbInner = mk('div', 'lightbox-inner');
+const lbImg = mk('img');
+const lbCap = mk('p', 'lightbox-cap');
+add(lbInner, lbImg, lbCap);
+add(lb, lbClose, lbInner);
+document.body.append(lb);
+
+function openLightbox(src, caption) {
+  lbImg.src = src;
+  lbImg.alt = caption || '';
+  lbCap.textContent = caption || '';
+  lbCap.style.display = caption ? 'block' : 'none';
+  lb.classList.add('open');
+  document.body.classList.add('modal-open');
+}
+function closeLightbox() {
+  lb.classList.remove('open');
+  document.body.classList.remove('modal-open');
+  lbImg.src = '';
+}
+lbClose.onclick = closeLightbox;
+lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox(); });
+
+const EXPAND_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+
 function section(title, cls, id) {
   const s = mk('section', cls), w = mk('div', 'wrap'); if (id) s.id = id;
   if (title) w.append(mk('h2', '', title));
@@ -32,8 +66,18 @@ function gallery(list) {
   if (!list || !list.length) return null;
   const g = mk('div', 'gallery');
   list.forEach(p => {
-    const f = mk('figure'), i = mk('img'); i.src = foto(p.plik); i.alt = p.podpis || ''; i.loading = 'lazy';
-    add(f, i, p.podpis && mk('figcaption', '', p.podpis)); g.append(f);
+    const src = foto(p.plik);
+    const f = mk('figure');
+    const btn = mk('button', 'thumb');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Powiększ zdjęcie' + (p.podpis ? ': ' + p.podpis : ''));
+    const i = mk('img'); i.src = src; i.alt = p.podpis || ''; i.loading = 'lazy';
+    const icon = mk('span', 'zoom-icon');
+    icon.innerHTML = EXPAND_SVG;
+    btn.onclick = () => openLightbox(src, p.podpis || '');
+    add(btn, i, icon);
+    add(f, btn, p.podpis && mk('figcaption', '', p.podpis));
+    g.append(f);
   });
   return g;
 }
@@ -75,7 +119,7 @@ const PAGES = {
     list.forEach((o, i) => {
       const d = mk('details', 'card'), s = mk('summary'); d.open = i === 0;
       add(s, mk('b', '', o.tytul), mk('small', '', fdate(o.data)));
-      add(d, s, mk('p', '', o.tresc), o.pdf && link(foto(o.pdf), 'Pobierz PDF', 'btn')); c.append(d);
+      add(d, s, mk('p', '', o.tresc), gallery(o.zdjecia), o.pdf && link(foto(o.pdf), 'Pobierz PDF', 'btn')); c.append(d);
     });
     if (!list.length) c.append(soon());
   },

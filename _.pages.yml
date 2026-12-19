@@ -1,0 +1,90 @@
+# Konfiguracja panelu Pages CMS (pagescms.org): określa, jakie formularze zobaczą osoby edytujące stronę.
+media:
+  input: media
+  output: media
+
+content:
+  - name: intencje
+    label: Intencje mszalne (co tydzień)
+    type: file
+    path: data/intencje.json
+    fields:
+      - { name: tydzien, label: "Tydzień (np. 09.11.2026 – 15.11.2026)", type: string }
+      - { name: poniedzialek, label: Poniedziałek, type: text }
+      - { name: wtorek, label: Wtorek, type: text }
+      - { name: sroda, label: Środa, type: text }
+      - { name: czwartek, label: Czwartek, type: text }
+      - { name: piatek, label: Piątek, type: text }
+      - { name: sobota, label: Sobota, type: text }
+      - { name: niedziela, label: Niedziela, type: text }
+
+  - name: ogloszenia
+    label: Ogłoszenia parafialne
+    type: file
+    path: data/ogloszenia.json
+    fields:
+      - name: wpisy
+        label: Ogłoszenia (dodaj nowe, stare zostaną w archiwum)
+        type: object
+        list: true
+        fields:
+          - { name: tytul, label: Tytuł, type: string }
+          - { name: data, label: Data, type: date }
+          - { name: tresc, label: Treść, type: text }
+          - name: zdjecia
+            label: Zdjęcia
+            type: object
+            list: true
+            fields:
+              - { name: plik, label: Zdjęcie, type: image }
+              - { name: podpis, label: Podpis, type: string }
+          - { name: pdf, label: "Plik PDF (opcjonalnie)", type: file }
+
+  - name: o_parafii
+    label: O parafii (historia i wydarzenia)
+    type: file
+    path: data/o_parafii.json
+    fields:
+      - { name: wstep, label: Historia parafii (tekst główny), type: text }
+      - name: wpisy
+        label: Wydarzenia i wspomnienia
+        type: object
+        list: true
+        fields:
+          - { name: tytul, label: Tytuł, type: string }
+          - { name: data, label: Data, type: date }
+          - { name: tresc, label: Treść, type: text }
+          - name: zdjecia
+            label: Zdjęcia
+            type: object
+            list: true
+            fields:
+              - { name: plik, label: Zdjęcie, type: image }
+              - { name: podpis, label: Podpis, type: string }
+
+  - name: ustawienia
+    label: Msze, kontakt i konto parafialne
+    type: file
+    path: data/ustawienia.json
+    fields:
+      - name: nabozenstwa
+        label: Porządek nabożeństw
+        type: object
+        list: true
+        fields:
+          - { name: nazwa, label: "Nazwa (np. Niedziele i święta)", type: string }
+          - { name: godziny, label: Godziny, type: string }
+      - name: kontakt
+        label: Dane adresowe i kontakt
+        type: object
+        fields:
+          - { name: adres, label: Adres, type: text }
+          - { name: telefon, label: Telefon, type: string }
+          - { name: email, label: E-mail, type: string }
+          - { name: kancelaria, label: Godziny kancelarii, type: text }
+      - name: konto
+        label: Konto parafialne (wpłaty i darowizny)
+        type: object
+        fields:
+          - { name: odbiorca, label: Odbiorca, type: string }
+          - { name: numer, label: Numer konta, type: string }
