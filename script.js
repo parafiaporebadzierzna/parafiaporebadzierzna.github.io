@@ -10,7 +10,7 @@ const newest = list => [...(list || [])].sort((a, b) => String(b.data).localeCom
 const soon = () => mk('p', 'muted', 'Wkrótce.');
 
 // Szkielet strony: nagłówek, treść, stopka
-const NAV = [['index.html', 'start', 'Start'], ['intencje.html', 'intencje', 'Intencje mszalne'], ['ogloszenia.html', 'ogloszenia', 'Ogłoszenia'], ['o-parafii.html', 'o-parafii', 'O parafii'], ['index.html#kontakt', '', 'Kontakt']];
+const NAV = [['index.html', 'start', 'Start'], ['intencje.html', 'intencje', 'Intencje mszalne'], ['ogloszenia.html', 'ogloszenia', 'Ogłoszenia'], ['o-parafii.html', 'o-parafii', 'O parafii']];
 const header = mk('header'), bar = mk('div', 'wrap bar'), nav = mk('nav'), main = mk('main'), footer = mk('footer');
 NAV.forEach(([h, k, t]) => nav.append(link(h, t, k === page ? 'on' : '')));
 add(bar, link('index.html', '✠ Parafia św. Marcina', 'brand'), nav); header.append(bar);
@@ -47,7 +47,7 @@ const PAGES = {
   start() {
     const hero = mk('section', 'hero'), w = mk('div', 'wrap');
     add(w, mk('h1', '', 'Parafia pod wezwaniem św. Marcina w Porębie Dzierżnej'), mk('p', '', 'Diecezja Sosnowiecka'),
-      add(mk('div', 'btns'), link('intencje.html', 'Intencje mszalne', 'btn'), link('ogloszenia.html', 'Ogłoszenia', 'btn ghost')));
+      add(mk('div', 'btns'), link('intencje.html', 'Intencje mszalne', 'btn'), link('ogloszenia.html', 'Ogłoszenia', 'btn')));
     hero.append(w); main.append(hero);
 
     section('Porządek nabożeństw', '', 'nabozenstwa').append(rows((D.nabozenstwa || []).map(n => [n.nazwa, n.godziny])));
