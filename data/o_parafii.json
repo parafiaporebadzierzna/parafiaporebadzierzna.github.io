@@ -1,6 +1,15 @@
 {
   "wstep": "Parafia pw. św. Marcina w Porębie Dzierżnej należy do Diecezji Sosnowieckiej.\n\n[Tutaj wstaw historię parafii, dzieje kościoła i listę duszpasterzy.]",
   "wpisy": [
-    { "tytul": "[Przykład] Odpust parafialny", "data": "2026-11-11", "tresc": "[Opis wydarzenia]", "zdjecia": [] }
+    {
+      "tytul": "[Przykład] Odpust parafialny",
+      "data": "2026-11-11",
+      "tresc": "[Opis wydarzenia]",
+      "zdjecia": [
+        {
+          "plik": "media/Poreba_dzierzna_sw_Marcin2.jpg"
+        }
+      ]
+    }
   ]
 }
