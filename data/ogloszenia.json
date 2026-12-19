@@ -4,6 +4,12 @@
       "tytul": "[Przykład] Ogłoszenia na niedzielę 8 listopada",
       "data": "2026-11-08",
       "tresc": "1. [pierwsze ogłoszenie]\n2. [drugie ogłoszenie]",
+      "zdjecia": [
+        {
+          "plik": "media/Poreba Dzierzna kosciol wnetrze.jpg",
+          "podpis": "test"
+        }
+      ],
       "pdf": "media/Poreba_dzierzna_sw_Marcin2.jpg"
     },
     {
