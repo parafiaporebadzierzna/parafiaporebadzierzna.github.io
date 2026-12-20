@@ -25,21 +25,32 @@ nav a:hover,nav a.on{color:var(--gold);border-bottom-color:var(--gold)}
 section{padding:3rem 0}
 .alt{background:var(--beige)}
 h2{text-align:center;font-size:1.6rem;margin-bottom:1.5rem}
+.week-sub{text-align:center;color:var(--muted);margin-top:-1rem;margin-bottom:1.4rem;font-size:1rem}
 .card{background:#fff;border-radius:12px;padding:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .card+.card{margin-top:1rem}
 .card p{white-space:pre-line}
+.richtext{margin-top:.8rem}
+.richtext.day-body{margin-top:.3rem}
+.richtext p{margin:0 0 .55rem;white-space:normal}
+.richtext p.plain{white-space:pre-line}
+.richtext p:last-child{margin-bottom:0}
+.richtext ul,.richtext ol{margin:.4rem 0 .65rem 1.4rem;padding:0}
+.richtext li{margin-bottom:.25rem}
+.richtext strong,.richtext b{font-weight:600}
+.richtext u{text-decoration:underline;text-underline-offset:2px}
+.richtext blockquote{border-left:3px solid var(--gold);padding-left:.9rem;margin:.6rem 0;color:var(--muted)}
+.richtext a{color:var(--green);text-decoration:underline}
 .rows{padding-top:.8rem;padding-bottom:.8rem}
 .row{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--beige)}
 .row:first-child{border:0}
-.row b{color:var(--green)}
-.row span{text-align:right;white-space:pre-line}
-.row.day{display:block}.row.day span{display:block;text-align:left;margin-top:.2rem}
+.row>b{color:var(--green)}
+.row>span{text-align:right;white-space:pre-line}
+.row.day{display:block}
+.row.day>b{display:block;font-size:1.02rem}
 details summary{cursor:pointer;display:flex;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap;color:var(--green)}
 details summary small{color:var(--muted)}
-details p{margin-top:1rem}
 details .btn{margin-top:1rem}
 .post time{font-size:.85rem;color:var(--muted)}
-.post p{margin-top:.5rem}
 .gallery{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:1rem}
 .gallery figure{margin:0}
 .thumb{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--beige);cursor:zoom-in}
@@ -74,7 +85,7 @@ footer{background:var(--green);color:#e8e2d3;padding:1.5rem 1rem;text-align:cent
   section{padding:2.2rem 0}
   .card{padding:1.2rem}
   .row{flex-direction:column;gap:.1rem}
-  .row span{text-align:left}
+  .row>span{text-align:left}
   .acc .btn{width:100%}
   .lightbox{padding:.8rem}
   .lightbox-close{top:.6rem;right:.6rem;width:40px;height:40px}

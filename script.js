@@ -6,8 +6,33 @@ const add = (p, ...kids) => { kids.forEach(k => k && p.append(k)); return p; };
 const link = (href, txt, cls) => { const a = mk('a', cls, txt); a.href = href; return a; };
 const fdate = s => s ? new Date(s).toLocaleDateString('pl-PL', { dateStyle: 'long' }) : '';
 const foto = f => { f = String(f || ''); if (/^https?:\/\//i.test(f)) return f; f = f.replace(/^\/+/, ''); return f.includes('/') ? f : 'media/' + f; };
-const newest = list => [...(list || [])].sort((a, b) => String(b.data).localeCompare(String(a.data)));
+const newest = list => [...(list || [])].sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')));
 const soon = () => mk('p', 'muted', 'Wkrótce.');
+
+// Bezpieczne renderowanie sformatowanego tekstu (HTML z Pages CMS lub zwykłego tekstu ze starszych wpisów)
+function rich(content, cls = 'richtext') {
+  const box = mk('div', cls);
+  const s = String(content || '').trim();
+  if (!s) return null;
+  if (/<[a-z][\s\S]*>/i.test(s)) {
+    const doc = new DOMParser().parseFromString(s, 'text/html');
+    doc.querySelectorAll('script,style,iframe,object,embed,form,input,button').forEach(el => el.remove());
+    doc.querySelectorAll('*').forEach(el => {
+      [...el.attributes].forEach(attr => {
+        const name = attr.name.toLowerCase();
+        const val = attr.value.trim().toLowerCase();
+        if (name.startsWith('on') || ((name === 'href' || name === 'src') && val.startsWith('javascript:'))) {
+          el.removeAttribute(attr.name);
+        }
+      });
+    });
+    box.innerHTML = doc.body.innerHTML;
+  } else {
+    const p = mk('p', 'plain', s);
+    box.append(p);
+  }
+  return box;
+}
 
 // Szkielet strony: nagłówek, treść, stopka
 const NAV = [['index.html', 'start', 'Start'], ['intencje.html', 'intencje', 'Intencje mszalne'], ['ogloszenia.html', 'ogloszenia', 'Ogłoszenia'], ['o-parafii.html', 'o-parafii', 'O parafii']];
@@ -59,7 +84,18 @@ function section(title, cls, id) {
 function head(title, sub) { const s = mk('section', 'pagehead'); add(s, mk('h1', '', title), sub && mk('p', '', sub)); main.append(s); }
 function rows(pairs) {
   const box = mk('div', 'card rows');
-  pairs.forEach(([l, v, cls]) => v && add(box, add(mk('div', 'row ' + (cls || '')), mk('b', '', l), mk('span', '', v))));
+  pairs.forEach(([l, v, cls]) => {
+    if (!v) return;
+    const row = mk('div', 'row ' + (cls || ''));
+    add(row, mk('b', '', l));
+    if (cls === 'day') {
+      const r = rich(v, 'richtext day-body');
+      if (r) add(row, r);
+    } else {
+      add(row, mk('span', '', v));
+    }
+    add(box, row);
+  });
   return box.children.length ? box : soon();
 }
 function gallery(list) {
@@ -112,9 +148,19 @@ const PAGES = {
   },
 
   intencje() {
-    const I = D.intencje || {};
-    head('Intencje mszalne', I.tydzien && 'Tydzień: ' + I.tydzien);
-    section().append(rows((I.dni || []).map(d => [d.dzien, d.tresc, 'day'])));
+    const list = (D.intencje || []).slice(0, 2);
+    const first = list[0];
+    head('Intencje mszalne', first && first.tydzien ? 'Tydzień: ' + first.tydzien : '');
+    if (!list.length) { section().append(soon()); return; }
+
+    list.forEach((week, idx) => {
+      const isPrev = idx > 0;
+      const c = section(isPrev ? 'Poprzedni tydzień' : '', isPrev ? 'alt' : '');
+      if (isPrev && week.tydzien) {
+        c.append(mk('p', 'week-sub', week.tydzien));
+      }
+      c.append(rows(week.dni.map(d => [d.label, d.tresc, 'day'])));
+    });
   },
 
   ogloszenia() {
@@ -123,7 +169,7 @@ const PAGES = {
     list.forEach((o, i) => {
       const d = mk('details', 'card'), s = mk('summary'); d.open = i === 0;
       add(s, mk('b', '', o.tytul), mk('small', '', fdate(o.data)));
-      add(d, s, mk('p', '', o.tresc), gallery(o.zdjecia), o.pdf && link(foto(o.pdf), 'Pobierz PDF', 'btn')); c.append(d);
+      add(d, s, rich(o.tresc), gallery(o.zdjecia), o.pdf && link(foto(o.pdf), 'Pobierz PDF', 'btn')); c.append(d);
     });
     if (!list.length) c.append(soon());
   },
@@ -131,21 +177,39 @@ const PAGES = {
   'o-parafii'() {
     const O = D.o_parafii || {};
     head('O parafii');
-    section('Historia parafii').append(add(mk('div', 'card'), mk('p', '', O.wstep || 'Wkrótce.')));
+    const histBody = rich(O.wstep) || mk('p', '', 'Wkrótce.');
+    section('Historia parafii').append(add(mk('div', 'card'), histBody));
     const c = section('Wydarzenia i wspomnienia', 'alt'), list = newest(O.wpisy);
-    list.forEach(w => c.append(add(mk('article', 'card post'), mk('h3', '', w.tytul), mk('time', '', fdate(w.data)), mk('p', '', w.tresc), gallery(w.zdjecia))));
+    list.forEach(w => c.append(add(mk('article', 'card post'), mk('h3', '', w.tytul), mk('time', '', fdate(w.data)), rich(w.tresc), gallery(w.zdjecia))));
     if (!list.length) c.append(soon());
   }
 };
+
 // Dane są w plikach data/*.json (edytowanych w panelu Pages CMS)
 const load = n => fetch('data/' + n + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()).catch(() => null);
 const DNI = [['poniedzialek', 'Poniedziałek'], ['wtorek', 'Wtorek'], ['sroda', 'Środa'], ['czwartek', 'Czwartek'], ['piatek', 'Piątek'], ['sobota', 'Sobota'], ['niedziela', 'Niedziela']];
+function parseIntencje(I) {
+  const rawList = Array.isArray(I.wpisy) ? newest(I.wpisy) : (I.tydzien || DNI.some(([k]) => I[k]) ? [I] : []);
+  return rawList.map(w => ({
+    tydzien: w.tydzien || '',
+    data: w.data || '',
+    dni: DNI.map(([k, name]) => {
+      const val = w[k];
+      if (val && typeof val === 'object') {
+        const extra = String(val.naglowek || '').trim();
+        return { label: extra ? name + ' ' + extra : name, tresc: val.tresc || '' };
+      }
+      return { label: name, tresc: val || '' };
+    }).filter(d => String(d.tresc || '').trim())
+  }));
+}
+
 Promise.all(['ustawienia', 'intencje', 'ogloszenia', 'o_parafii'].map(load)).then(([U, I, A, O]) => {
   if (!U && !I && !A && !O) main.before(mk('p', 'notice', 'Nie udało się wczytać danych. Jeśli otwierasz stronę dwuklikiem na pliku, uruchom lokalny serwer (patrz instrukcja).'));
   U = U || {}; I = I || {}; A = A || {}; O = O || {};
   D = {
     nabozenstwa: U.nabozenstwa, kontakt: U.kontakt, konto: U.konto,
-    intencje: { tydzien: I.tydzien, dni: DNI.map(([k, n]) => ({ dzien: n, tresc: I[k] })).filter(d => d.tresc) },
+    intencje: parseIntencje(I),
     ogloszenia: A.wpisy, o_parafii: { wstep: O.wstep, wpisy: O.wpisy }
   };
   (PAGES[page] || PAGES.start)();
