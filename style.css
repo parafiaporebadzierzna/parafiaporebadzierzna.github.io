@@ -12,7 +12,8 @@ nav a{color:var(--ink);text-decoration:none;font-size:.95rem;padding-bottom:2px;
 nav a:hover,nav a.on{color:var(--gold);border-bottom-color:var(--gold)}
 /* Zdjęcie kościoła: zapisz jako img/kosciol.jpg */
 .hero{min-height:80vh;display:flex;align-items:center;color:#fff;background:linear-gradient(rgba(15,35,25,.5),rgba(15,35,25,.78)),url(img/kosciol.jpg) center/cover no-repeat,var(--green);padding:2.5rem 0}
-.hero h1{color:#fff;font-size:clamp(1.85rem,6.5vw,3.5rem);max-width:15em}
+.hero h1{color:#fff;font-size:clamp(1.35rem,5.2vw,3.3rem);max-width:none}
+.hero h1 .line{display:block;white-space:nowrap}
 .hero p{margin:1rem 0 1.8rem;font-size:1.15rem}
 .btns{display:flex;flex-wrap:wrap;gap:.8rem}
 .btn{display:inline-block;padding:.65rem 1.3rem;background:var(--gold);color:#fff;border:2px solid var(--gold);border-radius:8px;text-decoration:none;font:600 .95rem 'Inter',sans-serif;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,transform .15s ease}

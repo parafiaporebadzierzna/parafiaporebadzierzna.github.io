@@ -90,7 +90,11 @@ async function copy(txt, btn) {
 const PAGES = {
   start() {
     const hero = mk('section', 'hero'), w = mk('div', 'wrap');
-    add(w, mk('h1', '', 'Parafia pod wezwaniem św. Marcina w Porębie Dzierżnej'), mk('p', '', 'Diecezja Sosnowiecka'),
+    const h1 = add(mk('h1'),
+      mk('span', 'line', 'Parafia pod wezwaniem'),
+      mk('span', 'line', 'świętego Marcina'),
+      mk('span', 'line', 'w Porębie Dzierżnej'));
+    add(w, h1, mk('p', '', 'Diecezja Sosnowiecka'),
       add(mk('div', 'btns'), link('intencje.html', 'Intencje mszalne', 'btn'), link('ogloszenia.html', 'Ogłoszenia', 'btn')));
     hero.append(w); main.append(hero);
 
