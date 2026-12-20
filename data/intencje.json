@@ -1,10 +1,36 @@
 {
-  "tydzien": "21.12.2026 – 27.12.2026",
-  "poniedzialek": "18:00 + Helena, Stanisław Mazur; Eugenia, Stanisław Nowak; Stanisław Szota, Henryk Mazur, Anna, Jerzy Straszak",
-  "wtorek": "Parafialny Adwentowy Dzień Skupienia\n\n8:30 Spowiedź święta\n9:00 Msza św. z nauką + Agata Kazibut - od sąsiadów Pielków z mamą \n16:30 Spowiedź święta\n17:00 Msza św. z nauką + Teodor Lipiński 4. rocznica śmierci",
-  "sroda": "17:00 + Andrzej 58. rocznica śmierci, Ignacy, Agata, Andrzej Liszka; Agata Kazibut; Janina, Stanisław Pierzeccy",
-  "czwartek": "Wigilia Narodzenia Pańskiego\n\n7:00 + Władysław Świerczek - od Andrzeja i Lidii Błaszczyk",
-  "piatek": "UROCZYSTOŚĆ NARODZENIA PAŃSKIEGO\n\n0:00 PASTERKA ZA PARAFIAN\n8:30 + Aleksandra - rocznica śmierci, Leon Konieczni; Tomasz, Bolesław, Marianna, Adam Kałwa; zmarli dziadkowie, dusze w czyśćcu\n11:00 + Ola, Piotr Trzaska; Teresa Kotnis; Stanisław Ciepał; Zofia, Bogdan Żebrak; zmarli dziadkowie, rodzice chrzestni",
-  "sobota": "ŚWIĘTO ŚWIĘTEGO SZCZEPANA PIERWSZEGO MĘCZENNIKA\n\n8:30 + Antonina 20. rocznica śmierci, Jan, Piotr Nawrot; Józef, Zofia Słaboń\n11:00 + Zdzisław Dudek - rocznica śmierci\n14:00 Chrzest Luiza Lasko\n15:00 + Lucjan 11. rocznica śmierci, Michał, Bronisława, Henryk, Władysław Gajewscy; Joanna, Jakub Przyjemscy; Maria Kotyrba; Zenobia, Jan, Jarosław Michałowscy",
-  "niedziela": "ŚWIĘTEJ RODZINY JEZUSA, MARYI I JÓZEFA\n\n8:30 + Piotr 17. rocznica śmierci, Stefania, Józef Grabowscy; Władysław, Anna, Marek, Zofia, Andrzej, Leszek Świerczek; Dariusz Zięba; Daniel Woszczek; Zofia, Bolesław Gajewscy; Tadeusz Lelątko\n11:00 + Stanisław Duch 6. rocznica śmierci\n15:00 + Aleksandra - rocznica śmierci, Leon Konieczni; Tomasz, Bolesław, Marianna, Adam Kałwa; zmarli dziadkowie, dusze w czyśćcu"
+  "wpisy": [
+    {
+      "tydzien": "21.12.2026 – 27.12.2026",
+      "data": "2026-12-21",
+      "poniedzialek": {
+        "naglowek": "21.12.2026 r.",
+        "tresc": "<p>7:00 – [intencja]</p><p>18:00 – [intencja]</p>"
+      },
+      "wtorek": {
+        "naglowek": "22.12.2026 r.",
+        "tresc": "<p>7:00 – [intencja]</p><p>18:00 – [intencja]</p>"
+      },
+      "sroda": {
+        "naglowek": "23.12.2026 r.",
+        "tresc": "<p>7:00 – [intencja]</p><p>18:00 – [intencja]</p>"
+      },
+      "czwartek": {
+        "naglowek": "24.12.2026 r. – Wigilia Narodzenia Pańskiego",
+        "tresc": "<p>7:00 – [intencja]</p><p>24:00 – Pasterka</p>"
+      },
+      "piatek": {
+        "naglowek": "25.12.2026 r. – Uroczystość Narodzenia Pańskiego",
+        "tresc": "<p>[intencje]</p>"
+      },
+      "sobota": {
+        "naglowek": "26.12.2026 r. – Święto św. Szczepana",
+        "tresc": "<p>[intencje]</p>"
+      },
+      "niedziela": {
+        "naglowek": "27.12.2026 r. – Świętej Rodziny",
+        "tresc": "<p>[intencje]</p>"
+      }
+    }
+  ]
 }
