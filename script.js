@@ -164,7 +164,7 @@ const PAGES = {
   },
 
   ogloszenia() {
-    head('Ogłoszenia parafialne', 'Najnowsze na górze, starsze zostają w archiwum');
+    head('Ogłoszenia parafialne');
     const c = section(), list = newest(D.ogloszenia);
     list.forEach((o, i) => {
       const d = mk('details', 'card'), s = mk('summary'); d.open = i === 0;
