@@ -5,18 +5,87 @@ media:
 
 content:
   - name: intencje
-    label: Intencje mszalne (co tydzień)
+    label: Intencje mszalne (lista tygodni – na stronie wyświetlają się 2 najnowsze)
     type: file
     path: data/intencje.json
     fields:
-      - { name: tydzien, label: "Tydzień (np. 09.11.2026 – 15.11.2026)", type: string }
-      - { name: poniedzialek, label: Poniedziałek, type: text }
-      - { name: wtorek, label: Wtorek, type: text }
-      - { name: sroda, label: Środa, type: text }
-      - { name: czwartek, label: Czwartek, type: text }
-      - { name: piatek, label: Piątek, type: text }
-      - { name: sobota, label: Sobota, type: text }
-      - { name: niedziela, label: Niedziela, type: text }
+      - name: wpisy
+        label: Tygodnie intencji (dodaj nowy tydzień; na stronie pokażą się 2 najnowsze)
+        type: object
+        list: true
+        fields:
+          - { name: tydzien, label: "Zakres dat (np. 21.12.2026 – 27.12.2026)", type: string }
+          - { name: data, label: "Data sortowania (np. data niedzieli lub początku tygodnia – najnowszy tydzień będzie na górze)", type: date }
+          - name: poniedzialek
+            label: Poniedziałek
+            type: object
+            fields:
+              - { name: naglowek, label: "Data i opis dnia (np. 21.12.2026 r.)", type: string }
+              - name: tresc
+                label: Intencje
+                type: rich-text
+                options:
+                  format: html
+          - name: wtorek
+            label: Wtorek
+            type: object
+            fields:
+              - { name: naglowek, label: "Data i opis dnia (np. 22.12.2026 r.)", type: string }
+              - name: tresc
+                label: Intencje
+                type: rich-text
+                options:
+                  format: html
+          - name: sroda
+            label: Środa
+            type: object
+            fields:
+              - { name: naglowek, label: "Data i opis dnia (np. 23.12.2026 r.)", type: string }
+              - name: tresc
+                label: Intencje
+                type: rich-text
+                options:
+                  format: html
+          - name: czwartek
+            label: Czwartek
+            type: object
+            fields:
+              - { name: naglowek, label: "Data i opis dnia (np. 24.12.2026 r. – Wigilia Narodzenia Pańskiego)", type: string }
+              - name: tresc
+                label: Intencje
+                type: rich-text
+                options:
+                  format: html
+          - name: piatek
+            label: Piątek
+            type: object
+            fields:
+              - { name: naglowek, label: "Data i opis dnia (np. 25.12.2026 r.)", type: string }
+              - name: tresc
+                label: Intencje
+                type: rich-text
+                options:
+                  format: html
+          - name: sobota
+            label: Sobota
+            type: object
+            fields:
+              - { name: naglowek, label: "Data i opis dnia (np. 26.12.2026 r.)", type: string }
+              - name: tresc
+                label: Intencje
+                type: rich-text
+                options:
+                  format: html
+          - name: niedziela
+            label: Niedziela
+            type: object
+            fields:
+              - { name: naglowek, label: "Data i opis dnia (np. 27.12.2026 r.)", type: string }
+              - name: tresc
+                label: Intencje
+                type: rich-text
+                options:
+                  format: html
 
   - name: ogloszenia
     label: Ogłoszenia parafialne
@@ -30,7 +99,11 @@ content:
         fields:
           - { name: tytul, label: Tytuł, type: string }
           - { name: data, label: Data, type: date }
-          - { name: tresc, label: Treść, type: text }
+          - name: tresc
+            label: Treść
+            type: rich-text
+            options:
+              format: html
           - name: zdjecia
             label: Zdjęcia
             type: object
@@ -45,7 +118,11 @@ content:
     type: file
     path: data/o_parafii.json
     fields:
-      - { name: wstep, label: Historia parafii (tekst główny), type: text }
+      - name: wstep
+        label: Historia parafii (tekst główny)
+        type: rich-text
+        options:
+          format: html
       - name: wpisy
         label: Wydarzenia i wspomnienia
         type: object
@@ -53,7 +130,11 @@ content:
         fields:
           - { name: tytul, label: Tytuł, type: string }
           - { name: data, label: Data, type: date }
-          - { name: tresc, label: Treść, type: text }
+          - name: tresc
+            label: Treść
+            type: rich-text
+            options:
+              format: html
           - name: zdjecia
             label: Zdjęcia
             type: object
