@@ -34,7 +34,14 @@
     },
     {
       "tydzien": "13.12.2026 - 20.12.2026",
-      "data": "2026-12-20"
+      "data": "2026-12-20",
+      "poniedzialek": {
+        "naglowek": "TEST",
+        "tresc": "<p>TEST</p>"
+      },
+      "wtorek": {
+        "naglowek": "TEST"
+      }
     }
   ]
 }
