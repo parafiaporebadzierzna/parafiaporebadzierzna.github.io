@@ -5,42 +5,31 @@
       "data": "2026-12-21",
       "poniedzialek": {
         "naglowek": "21.12.2026 r.",
-        "tresc": "<p>7:00 – [intencja]</p><p>18:00 – [intencja]</p>"
+        "tresc": "<p>18:00 + Helena, Stanisław Mazur; Eugenia, Stanisław Nowak; Stanisław Szota, Henryk Mazur, Anna, Jerzy Straszak</p>"
       },
       "wtorek": {
-        "naglowek": "22.12.2026 r.",
-        "tresc": "<p>7:00 – [intencja]</p><p>18:00 – [intencja]</p>"
+        "naglowek": "22.12.2026 r. - Parafialny Adwentowy Dzień Skupienia",
+        "tresc": "<p>8:30 Spowiedź święta 9:00 Msza św. z nauką + Agata Kazibut - od sąsiadów Pielków z mamą </p><p>16:30 Spowiedź święta 17:00 Msza św. z nauką + Teodor Lipiński 4. rocznica śmierci</p>"
       },
       "sroda": {
         "naglowek": "23.12.2026 r.",
-        "tresc": "<p>7:00 – [intencja]</p><p>18:00 – [intencja]</p>"
+        "tresc": "<p>17:00 + Andrzej 58. rocznica śmierci, Ignacy, Agata, Andrzej Liszka; Agata Kazibut; Janina, Stanisław Pierzeccy</p>"
       },
       "czwartek": {
         "naglowek": "24.12.2026 r. – Wigilia Narodzenia Pańskiego",
-        "tresc": "<p>7:00 – [intencja]</p><p>24:00 – Pasterka</p>"
+        "tresc": "<p>7:00 + Władysław Świerczek - od Andrzeja i Lidii Błaszczyk</p>"
       },
       "piatek": {
         "naglowek": "25.12.2026 r. – Uroczystość Narodzenia Pańskiego",
-        "tresc": "<p>[intencje]</p>"
+        "tresc": "<p>0:00 PASTERKA ZA PARAFIAN </p><p>8:30 + Aleksandra - rocznica śmierci, Leon Konieczni; Tomasz, Bolesław, Marianna, Adam Kałwa; zmarli dziadkowie, dusze w czyśćcu </p><p>11:00 + Ola, Piotr Trzaska; Teresa Kotnis; Stanisław Ciepał; Zofia, Bogdan Żebrak; zmarli dziadkowie, rodzice chrzestni</p>"
       },
       "sobota": {
-        "naglowek": "26.12.2026 r. – Święto św. Szczepana",
-        "tresc": "<p>[intencje]</p>"
+        "naglowek": "26.12.2026 r. – Święto Św. Szczepana Pierwszego Męczennika",
+        "tresc": "<p>8:30 + Antonina 20. rocznica śmierci, Jan, Piotr Nawrot; Józef, Zofia Słaboń </p><p>11:00 + Zdzisław Dudek - rocznica śmierci </p><p>14:00 Chrzest Luiza Lasko </p><p>15:00 + Lucjan 11. rocznica śmierci, Michał, Bronisława, Henryk, Władysław Gajewscy; Joanna, Jakub Przyjemscy; Maria Kotyrba; Zenobia, Jan, Jarosław Michałowscy</p>"
       },
       "niedziela": {
-        "naglowek": "27.12.2026 r. – Świętej Rodziny",
-        "tresc": "<p>[intencje]</p>"
-      }
-    },
-    {
-      "tydzien": "13.12.2026 - 20.12.2026",
-      "data": "2026-12-20",
-      "poniedzialek": {
-        "naglowek": "TEST",
-        "tresc": "<p>TEST</p>"
-      },
-      "wtorek": {
-        "naglowek": "TEST"
+        "naglowek": "27.12.2026 r. – Świętej Rodziny Jezusa, Maryi i Józefa",
+        "tresc": "<p>8:30 + Piotr 17. rocznica śmierci, Stefania, Józef Grabowscy; Władysław, Anna, Marek, Zofia, Andrzej, Leszek Świerczek; Dariusz Zięba; Daniel Woszczek; Zofia, Bolesław Gajewscy; Tadeusz Lelątko </p><p>11:00 + Stanisław Duch 6. rocznica śmierci </p><p>15:00 + Aleksandra - rocznica śmierci, Leon Konieczni; Tomasz, Bolesław, Marianna, Adam Kałwa; zmarli dziadkowie, dusze w czyśćcu</p>"
       }
     }
   ]
